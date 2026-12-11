@@ -3,7 +3,7 @@
 # Debian, Arch...), x86-64 or ARM. Run it as root from a checkout of this repository, with the
 # version of Koji to compile the programs with:
 #
-#     sudo deploy/install.sh 0.4.0
+#     sudo deploy/install.sh 0.5.0
 #
 # It puts that release of Koji in /opt/koji (checked against its SHA256SUMS), the server, the
 # sandbox and the page in /opt/koji-playground, and starts the service koji-playground of systemd
@@ -13,7 +13,7 @@
 set -eu
 
 if [ $# -ne 1 ]; then
-    echo "usage: sudo $0 <version of Koji, as 0.4.0>" >&2
+    echo "usage: sudo $0 <version of Koji, as 0.5.0>" >&2
     exit 2
 fi
 

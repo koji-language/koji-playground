@@ -104,7 +104,7 @@ sandbox: the usual kernels do (on Ubuntu, `deploy/install.sh` allows it), but no
     sudo pacman -S --needed git    # on Arch
     git clone https://github.com/koji-language/koji-playground
     cd koji-playground
-    sudo deploy/install.sh 0.4.0
+    sudo deploy/install.sh 0.5.0
     ```
 
     `deploy/install.sh` puts the release of Koji (checked against its `SHA256SUMS`) in

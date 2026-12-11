@@ -235,15 +235,15 @@ function run(serving: Server, body: string): http.Response {
 
     if (code.length() > codeLimit) { return problem(413, `a program has at most ${codeLimit} characters`) }
 
-    // A place among the runs, or in the queue for one, or an answer to try again.
-    immut now = serving.inside.acquire('run')
+    // A place among the runs, or in the queue for one, or an answer to try again: counted in, and
+    // out again when there was none.
+    immut inside = serving.inside.update((count) => count + 1)
 
-    if (now >= given.most + given.queue) {
-        serving.inside.release(now)
+    if (inside > given.most + given.queue) {
+        serving.inside.update((count) => count - 1)
         return problem(503, 'the playground is busy: try again in a moment')
     }
 
-    serving.inside.release(now + 1)
     serving.places.receive()
     immut ran = compiledAndRun(given, code)
     serving.places.send(true)
@@ -330,7 +330,7 @@ function step(given: Settings, name: string, directory: string): Result[int, str
     immut environment = ['PATH': setting('PATH', '/usr/bin:/bin'), 'KOJIC': given.kojic, 'LANG': 'C.UTF-8', 'RUN_SECONDS': `${given.seconds}`, 'NETWORK': given.network]
     immut command: system.Command = { program: given.sandbox, args: [name, directory], input: '', directory: '', environment: environment, cleared: true }
 
-    immut output = match (command.output()) {
+    immut output = match (command.capture()) {
         Ok(found) => found
         Err(error) => return Err(`the server cannot run ${given.sandbox}: ${error}`)
     }
@@ -381,8 +381,8 @@ function answer(ran: Ran): string {
         'status': json.Int(ran.status),
         'stdout': json.String(ran.stdout),
         'stderr': json.String(ran.stderr),
-        'timedOut': json.Bool(ran.timedOut),
-        'cut': json.Bool(ran.cut),
+        'timedOut': json.Boolean(ran.timedOut),
+        'cut': json.Boolean(ran.cut),
     ]
     return json.stringify(json.Object(fields))
 }
@@ -452,7 +452,7 @@ function integer(fields: json.JsonObject, name: string): int {
 
 function flag(fields: json.JsonObject, name: string): boolean {
     return match (fields.get(name)) {
-        Some(Bool(value)) => value
+        Some(Boolean(value)) => value
         _ => panic(`no flag ${name}`)
     }
 }

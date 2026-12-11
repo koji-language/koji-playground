@@ -6,7 +6,7 @@
 # per container where the host allows (PLAYGROUND_RUNS=1, as on Cloud Run with concurrency 1).
 
 FROM debian:bookworm-slim AS koji
-ARG KOJI_VERSION=0.4.0
+ARG KOJI_VERSION=0.5.0
 # Set by Docker to the architecture the image is built for: amd64 or arm64.
 ARG TARGETARCH
 RUN apt-get update \
