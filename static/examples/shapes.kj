@@ -10,14 +10,14 @@ function area(shape: Shape): decimal {
     }
 }
 
-// Errors are values: `?` passes them on.
+# Errors are values: `?` passes them on.
 function half(text: string): Result[int, ParseError] {
     immut n = int(text)?
 
     return Ok(n / 2)
 }
 
-print(area(Circle(2)), area(Square(1.5))) // 12.56 2.25
-print(0.1 + 0.2) // 0.3
-print(half('42')) // Ok(21)
-print(half('x')) // Err(InvalidNumber('x'))
+print(area(Circle(2)), area(Square(1.5))) # 12.56 2.25
+print(0.1 + 0.2) # 0.3
+print(half('42')) # Ok(21)
+print(half('x')) # Err(InvalidNumber('x'))

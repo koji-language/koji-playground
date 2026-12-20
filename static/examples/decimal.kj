@@ -1,11 +1,11 @@
-// Numbers with a point are `decimal` by default: exact, as written.
+# Numbers with a point are `decimal` by default: exact, as written.
 immut price: decimal = 19.99
 immut quantity = 3
 
-print(0.1 + 0.2) // 0.3
-print(price * decimal(quantity)) // 59.97
+print(0.1 + 0.2) # 0.3
+print(price * decimal(quantity)) # 59.97
 
-// `float` when you want binary floating point, which is not exact.
+# `float` when you want binary floating point, which is not exact.
 immut f = float(0.1)
-print(0.1 + 0.2 == 0.3) // true
-print(f + float(0.2) == float(0.3)) // false
+print(0.1 + 0.2 == 0.3) # true
+print(f + float(0.2) == float(0.3)) # false
