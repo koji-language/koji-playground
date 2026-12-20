@@ -1,6 +1,6 @@
 import task
 
-// Tasks run on all the processors, and share values only through channels and shared values.
+# Tasks run on all the processors, and share values only through channels and shared values.
 immut numbers: task.Channel[int] = task.channel(8)
 
 immut total = task.group((tasks) => {
@@ -28,5 +28,5 @@ immut total = task.group((tasks) => {
     return summer.wait()
 })
 
-print(total) // 5050
+print(total) # 5050
 print(task.all([() => 'one', () => 'two', () => 'three']))

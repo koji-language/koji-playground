@@ -1,7 +1,7 @@
-// The server of the playground of Koji: the page, and the runs of the programs written there (see
-// playground.kj). It runs from the root of the repository, which holds sandbox/ and static/:
-//
-//     kojic run src/server.kj            on http://localhost:8080 (PORT to change it)
+# The server of the playground of Koji: the page, and the runs of the programs written there (see
+# playground.kj). It runs from the root of the repository, which holds sandbox/ and static/:
+#
+#     kojic run src/server.kj            on http://localhost:8080 (PORT to change it)
 
 import http
 import { checked, handle, server, settings } from 'playground.kj'
